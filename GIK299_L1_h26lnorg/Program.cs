@@ -49,7 +49,7 @@
             double temperature = 0;
             double windSpeed = 0;
             double windChillTemperature = 0;
-            int windSpeedChoice;
+            string windSpeedChoice;
             string menuChoice;
             bool runProgram = true;
 
@@ -79,26 +79,26 @@
                         temperature = Convert.ToDouble(Console.ReadLine());
 
                         Console.WriteLine("Vindhastighet i km/h (1) eller m/s (2)?");
-                        windSpeedChoice = Convert.ToInt32(Console.ReadLine());
+                        windSpeedChoice = Console.ReadLine();
 
                         // Om användaren skriver en annan siffra än 1 och 2
-                        while (windSpeedChoice != 1 && windSpeedChoice != 2)
+                        while (windSpeedChoice != "1" && windSpeedChoice != "2")
                         {
                             Console.ForegroundColor = ConsoleColor.Red;
                             Console.WriteLine("Du måste välja 1 eller 2. Försök igen:");
                             Console.ResetColor();
-                            windSpeedChoice = Convert.ToInt32(Console.ReadLine());
+                            windSpeedChoice = Console.ReadLine();
                         }
 
                         // Om användaren skriver siffran 1
-                        if (windSpeedChoice == 1)
+                        if (windSpeedChoice == "1")
                         {
                             Console.WriteLine("Skriv in vindhastighet i km/h:");
                             windSpeed = Convert.ToDouble(Console.ReadLine());
                         }
 
                         // Om användaren skriver siffran 2
-                        else if (windSpeedChoice == 2)
+                        else if (windSpeedChoice == "2")
                         {
                             Console.WriteLine("Skriv in vindhastighet i m/s:");
                             windSpeed = Convert.ToDouble(Console.ReadLine()) * 3.6; // Räknar om m/s till km/h
