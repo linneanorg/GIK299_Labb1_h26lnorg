@@ -43,55 +43,58 @@
             // TODO: Om vinden är i m/s: räkna om till km/h (m/s · 3,6).
             // TODO: Ogiltig inmatning ska ge ett felmeddelande och en ny chans.
 
-            //deklarera variabler
+            // Deklarerar variabler
             double temperature = 0;
             double windSpeed = 0;
             double windChillTemperature = 0;
             int windSpeedSuffix;
 
-            //input - hämta värde från användaren
+            // Input - hämtar värde från användaren
             Console.WriteLine("Skriv in temperatur i °C:");
             temperature = Convert.ToDouble(Console.ReadLine());
 
             Console.WriteLine("Vindhastighet i km/h (1) eller m/s (2)?");
             windSpeedSuffix = Convert.ToInt32(Console.ReadLine());
 
-            //om användaren skriver siffran 1
+            // Om användaren skriver siffran 1
             if (windSpeedSuffix == 1)
             {
                 Console.WriteLine("Skriv in vindhastighet i km/h:");
                 windSpeed = Convert.ToDouble(Console.ReadLine());
             }
 
-            //om användaren skriver siffran 2
+            // Om användaren skriver siffran 2
             else if (windSpeedSuffix == 2)
             {
                 Console.WriteLine("Skriv in vindhastighet i m/s:");
-                windSpeed = Convert.ToDouble(Console.ReadLine()) * 3.6; //räknar om m/s till km/h
+                windSpeed = Convert.ToDouble(Console.ReadLine()) * 3.6; // Räknar om m/s till km/h
             }
 
-            //om användaren skriver en annan siffra än 1 och 2
+            // Om användaren skriver en annan siffra än 1 och 2
             else 
             {
                 Console.WriteLine("Du har skrivit in fel siffra, prova igen.");
             }
 
-            //deklarerar en variabel och beräknar vindhastighet upphöjt till 0,16
+            // Deklarerar en variabel och beräknar vindhastighet upphöjt till 0,16
             double windSpeedPow = Math.Pow(windSpeed, 0.16);
 
-            //uträkning wind chill temperature
+            // Uträkning wind chill temperature
             windChillTemperature = 13.12 + 0.6215 * temperature - 11.37 * windSpeedPow + 0.3965 * temperature * windSpeedPow;
 
-            //skriver ut wind chill-faktorn med en decimal
+            // Skriver ut wind chill-faktorn med en decimal
             Console.WriteLine("Wind chill-faktorn är " + windChillTemperature.ToString("F1"));
 
             // ----------------------------------------------------------------
 
-            // DEBUG (del 2): <fyll i efter att du stegat genom koden>
-            // Breakpoint satt på raden nedan (där WCT beräknas).
-            // Testvärden: T = ..., V = ... (enhet: ...)
-            // Locals/Watch: <variabel> = ..., <variabel> = ..., ...
-            // Reflektion: <vad det hjälpte dig att se eller hitta>
+            // DEBUG (del 2):
+            // Breakpoint satt på raden där WCT beräknas.
+            // Testvärden: temperature = -5, windSpeed = 7 m/s
+            // Locals före F10: temperature = -5, windSpeed = 25.2 km/h, windChillTemperature = 0
+            // Locals efter F10: temperature = -5, windSpeed = 25.2 km/h, windChillTemperature = -12.363717416451326
+            // Reflektion: Jag såg först att windChillTemperature var 0. Efter uträkningen såg jag svaret med 
+            // 15 decimaler. Jag såg även att variabeln konverterades till en string och skrevs ut med en decimal.
+            // Jag såg också att m/s redan omvandlats till km/h innan uträkningen för WCT gjordes.
             // TODO: Beräkna WCT enligt formeln i instruktionen.
 
             // TODO: Skriv ut WCT i en begriplig mening med en decimal.
