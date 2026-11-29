@@ -43,50 +43,83 @@
             // TODO: Om vinden är i m/s: räkna om till km/h (m/s · 3,6).
             // TODO: Ogiltig inmatning ska ge ett felmeddelande och en ny chans.
 
+            
+
             // Deklarerar variabler
             double temperature = 0;
             double windSpeed = 0;
             double windChillTemperature = 0;
-            int windSpeedSuffix;
+            int windSpeedChoice;
+            string menuChoice;
+            bool runProgram = true;
 
-            // Input - hämtar värde från användaren
-            Console.WriteLine("Skriv in temperatur i °C:");
-            temperature = Convert.ToDouble(Console.ReadLine());
+            // Välkomstmeddelande
+            Console.WriteLine("~~~~~ VÄLKOMMEN TILL ~~~~~\n~ WIND CHILL-KALKYLATOR! ~");
 
-            Console.WriteLine("Vindhastighet i km/h (1) eller m/s (2)?");
-            windSpeedSuffix = Convert.ToInt32(Console.ReadLine());
-
-            // Om användaren skriver en annan siffra än 1 och 2
-            while (windSpeedSuffix != 1 && windSpeedSuffix != 2)
+            // En while-loop som håller igång programmet
+            while (runProgram)
             {
-                Console.WriteLine("Du måste välja 1 eller 2. Försök igen:");
-                windSpeedSuffix = Convert.ToInt32(Console.ReadLine());
+
+                // Meny
+                Console.WriteLine("Vill du:\n1. Beräkna wind chill-faktor\n2. Avsluta");
+                menuChoice = Console.ReadLine();
+
+                switch (menuChoice)
+                {
+                    // Om användaren väljer "1" körs programmet
+                    case "1":
+
+                        // Input - hämtar värde från användaren
+                        Console.WriteLine("Skriv in temperatur i °C:");
+                        temperature = Convert.ToDouble(Console.ReadLine());
+
+                        Console.WriteLine("Vindhastighet i km/h (1) eller m/s (2)?");
+                        windSpeedChoice = Convert.ToInt32(Console.ReadLine());
+
+                        // Om användaren skriver en annan siffra än 1 och 2
+                        while (windSpeedChoice != 1 && windSpeedChoice != 2)
+                        {
+                            Console.WriteLine("Du måste välja 1 eller 2. Försök igen:");
+                            windSpeedChoice = Convert.ToInt32(Console.ReadLine());
+                        }
+
+                        // Om användaren skriver siffran 1
+                        if (windSpeedChoice == 1)
+                        {
+                            Console.WriteLine("Skriv in vindhastighet i km/h:");
+                            windSpeed = Convert.ToDouble(Console.ReadLine());
+                        }
+
+                        // Om användaren skriver siffran 2
+                        else if (windSpeedChoice == 2)
+                        {
+                            Console.WriteLine("Skriv in vindhastighet i m/s:");
+                            windSpeed = Convert.ToDouble(Console.ReadLine()) * 3.6; // Räknar om m/s till km/h
+                        }
+
+                        // Deklarerar en variabel och beräknar vindhastighet upphöjt till 0,16
+                        double windSpeedPow = Math.Pow(windSpeed, 0.16);
+
+                        // Uträkning wind chill temperature
+                        windChillTemperature = 13.12 + 0.6215 * temperature - 11.37 * windSpeedPow + 0.3965 * temperature * windSpeedPow;
+
+                        // Skriver ut wind chill-faktorn med en decimal
+                        Console.WriteLine("Wind chill-faktorn är " + windChillTemperature.ToString("F1") + " grader.");
+                        break;
+
+                    // Om användaren väljer "2" avslutas programmet
+                    case "2":
+                        Console.WriteLine("Tack för att du använde Wind Chill-Kalkylatorn!\nHej då!");
+                        runProgram = false;
+                        break;
+
+                    // Om användaren skriver något annat så kommer ett felmeddelande upp
+                    default:
+                        Console.WriteLine("Ogiltigt val.");
+                        break;
+                }
             }
 
-            // Om användaren skriver siffran 1
-            if (windSpeedSuffix == 1)
-            {
-                Console.WriteLine("Skriv in vindhastighet i km/h:");
-                windSpeed = Convert.ToDouble(Console.ReadLine());
-            }
-
-            // Om användaren skriver siffran 2
-            else if (windSpeedSuffix == 2)
-            {
-                Console.WriteLine("Skriv in vindhastighet i m/s:");
-                windSpeed = Convert.ToDouble(Console.ReadLine()) * 3.6; // Räknar om m/s till km/h
-            }
-
-
-
-            // Deklarerar en variabel och beräknar vindhastighet upphöjt till 0,16
-            double windSpeedPow = Math.Pow(windSpeed, 0.16);
-
-            // Uträkning wind chill temperature
-            windChillTemperature = 13.12 + 0.6215 * temperature - 11.37 * windSpeedPow + 0.3965 * temperature * windSpeedPow;
-
-            // Skriver ut wind chill-faktorn med en decimal
-            Console.WriteLine("Wind chill-faktorn är " + windChillTemperature.ToString("F1") + " grader.");
 
             // ----------------------------------------------------------------
 
