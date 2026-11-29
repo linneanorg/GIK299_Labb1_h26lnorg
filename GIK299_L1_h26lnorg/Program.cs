@@ -83,7 +83,7 @@
             windChillTemperature = 13.12 + 0.6215 * temperature - 11.37 * windSpeedPow + 0.3965 * temperature * windSpeedPow;
 
             // Skriver ut wind chill-faktorn med en decimal
-            Console.WriteLine("Wind chill-faktorn är " + windChillTemperature.ToString("F1"));
+            Console.WriteLine("Wind chill-faktorn är " + windChillTemperature.ToString("F1") + " grader.");
 
             // ----------------------------------------------------------------
 
