@@ -56,6 +56,13 @@
             Console.WriteLine("Vindhastighet i km/h (1) eller m/s (2)?");
             windSpeedSuffix = Convert.ToInt32(Console.ReadLine());
 
+            // Om användaren skriver en annan siffra än 1 och 2
+            while (windSpeedSuffix != 1 && windSpeedSuffix != 2)
+            {
+                Console.WriteLine("Du måste välja 1 eller 2. Försök igen:");
+                windSpeedSuffix = Convert.ToInt32(Console.ReadLine());
+            }
+
             // Om användaren skriver siffran 1
             if (windSpeedSuffix == 1)
             {
@@ -70,11 +77,7 @@
                 windSpeed = Convert.ToDouble(Console.ReadLine()) * 3.6; // Räknar om m/s till km/h
             }
 
-            // Om användaren skriver en annan siffra än 1 och 2
-            else 
-            {
-                Console.WriteLine("Du har skrivit in fel siffra, prova igen.");
-            }
+
 
             // Deklarerar en variabel och beräknar vindhastighet upphöjt till 0,16
             double windSpeedPow = Math.Pow(windSpeed, 0.16);
@@ -105,6 +108,7 @@
             //       Kallt / Mycket kallt / Risk för frostskada /
             //       Stor risk för frostskada. Tänk på ordningen!
             // ----------------------------------------------------------------
+
         }
     }
 }
