@@ -54,7 +54,10 @@
             bool runProgram = true;
 
             // Välkomstmeddelande
+            Console.ForegroundColor = ConsoleColor.Magenta;
             Console.WriteLine("~~~~~ VÄLKOMMEN TILL ~~~~~\n~ WIND CHILL-KALKYLATOR! ~");
+            Console.ResetColor();
+            Console.WriteLine();
 
             // En while-loop som håller igång programmet
             while (runProgram)
@@ -63,7 +66,9 @@
                 // Meny
                 Console.WriteLine("Vill du:\n1. Beräkna wind chill-faktor\n2. Avsluta");
                 menuChoice = Console.ReadLine();
+                Console.WriteLine();
 
+                // En switch-sats som hanterar meny-valet
                 switch (menuChoice)
                 {
                     // Om användaren väljer "1" körs programmet
@@ -79,7 +84,9 @@
                         // Om användaren skriver en annan siffra än 1 och 2
                         while (windSpeedChoice != 1 && windSpeedChoice != 2)
                         {
+                            Console.ForegroundColor = ConsoleColor.Red;
                             Console.WriteLine("Du måste välja 1 eller 2. Försök igen:");
+                            Console.ResetColor();
                             windSpeedChoice = Convert.ToInt32(Console.ReadLine());
                         }
 
@@ -104,18 +111,27 @@
                         windChillTemperature = 13.12 + 0.6215 * temperature - 11.37 * windSpeedPow + 0.3965 * temperature * windSpeedPow;
 
                         // Skriver ut wind chill-faktorn med en decimal
+                        Console.ForegroundColor = ConsoleColor.Green;
                         Console.WriteLine("Wind chill-faktorn är " + windChillTemperature.ToString("F1") + " grader.");
+                        Console.ResetColor();
+                        Console.WriteLine();
                         break;
 
                     // Om användaren väljer "2" avslutas programmet
                     case "2":
+                        Console.ForegroundColor = ConsoleColor.Yellow;
                         Console.WriteLine("Tack för att du använde Wind Chill-Kalkylatorn!\nHej då!");
+                        Console.ResetColor();
+                        Console.WriteLine();
                         runProgram = false;
                         break;
 
                     // Om användaren skriver något annat så kommer ett felmeddelande upp
                     default:
+                        Console.ForegroundColor = ConsoleColor.Red;
                         Console.WriteLine("Ogiltigt val.");
+                        Console.ResetColor();
+                        Console.WriteLine();
                         break;
                 }
             }
