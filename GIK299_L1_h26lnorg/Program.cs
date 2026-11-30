@@ -123,25 +123,33 @@
                         // Klassificering av WTC-värdet
                         if (windChillTemperature > -25)
                         {
+                            Console.ForegroundColor = ConsoleColor.DarkBlue;
                             Console.WriteLine("Kallt! Ta med dig vantar. :)");
+                            Console.ResetColor();
                             Console.WriteLine();
                         }
 
                         else if (windChillTemperature < 24 && windChillTemperature >= -35 )
                         {
+                            Console.ForegroundColor = ConsoleColor.Blue;
                             Console.WriteLine("Mycket kallt! Kom ihåg understället. :)");
+                            Console.ResetColor();
                             Console.WriteLine();
                         }
 
                         else if (windChillTemperature < -35 && windChillTemperature >= -60  )
                         {
+                            Console.ForegroundColor = ConsoleColor.DarkCyan;
                             Console.WriteLine("Risk för frostskada! Stanna hemma och drick varm choklad istället. :) ");
+                            Console.ResetColor();
                             Console.WriteLine();
                         }
 
                         else
                         {
+                            Console.ForegroundColor = ConsoleColor.Cyan;
                             Console.WriteLine("Stor risk för frostskada!! Håll dig hemma och värm dig framför brasan. :)");
+                            Console.ResetColor();
                             Console.WriteLine();
                         }
 
