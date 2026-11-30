@@ -64,7 +64,10 @@
             {
 
                 // Meny
-                Console.WriteLine("Vill du:\n1. Beräkna wind chill-faktor\n2. Avsluta");
+                Console.WriteLine("Vill du:");
+                Console.WriteLine("1. Beräkna wind chill-faktor");
+                Console.WriteLine("2. Avsluta");
+                Console.Write("Välj: ");
                 menuChoice = Console.ReadLine();
                 Console.WriteLine();
 
@@ -75,32 +78,33 @@
                     case "1":
 
                         // Input - hämtar värde från användaren
-                        Console.WriteLine("Skriv in temperatur i °C:");
+                        Console.Write("Skriv in temperatur i °C: ");
                         temperature = Convert.ToDouble(Console.ReadLine());
 
-                        Console.WriteLine("Vindhastighet i km/h (1) eller m/s (2)?");
+                        Console.Write("Vindhastighet i km/h (1) eller m/s (2)? ");
                         windSpeedChoice = Console.ReadLine();
 
-                        // Om användaren skriver en annan siffra än 1 och 2
+                        // Om användaren skriver något annat än 1 och 2
                         while (windSpeedChoice != "1" && windSpeedChoice != "2")
                         {
                             Console.ForegroundColor = ConsoleColor.Red;
-                            Console.WriteLine("Du måste välja 1 eller 2. Försök igen:");
+                            Console.WriteLine("Du måste välja 1 eller 2. ");
                             Console.ResetColor();
+                            Console.Write("Försök igen: ");
                             windSpeedChoice = Console.ReadLine();
                         }
 
                         // Om användaren skriver siffran 1
                         if (windSpeedChoice == "1")
                         {
-                            Console.WriteLine("Skriv in vindhastighet i km/h:");
+                            Console.Write("Skriv in vindhastighet i km/h: ");
                             windSpeed = Convert.ToDouble(Console.ReadLine());
                         }
 
                         // Om användaren skriver siffran 2
                         else if (windSpeedChoice == "2")
                         {
-                            Console.WriteLine("Skriv in vindhastighet i m/s:");
+                            Console.Write("Skriv in vindhastighet i m/s: ");
                             windSpeed = Convert.ToDouble(Console.ReadLine()) * 3.6; // Räknar om m/s till km/h
                         }
 
@@ -115,6 +119,32 @@
                         Console.WriteLine("Wind chill-faktorn är " + windChillTemperature.ToString("F1") + " grader.");
                         Console.ResetColor();
                         Console.WriteLine();
+
+                        // Klassificering av WTC-värdet
+                        if (windChillTemperature > -25)
+                        {
+                            Console.WriteLine("Kallt! Ta med dig vantar. :)");
+                            Console.WriteLine();
+                        }
+
+                        else if (windChillTemperature < 24 && windChillTemperature >= -35 )
+                        {
+                            Console.WriteLine("Mycket kallt! Kom ihåg understället. :)");
+                            Console.WriteLine();
+                        }
+
+                        else if (windChillTemperature < -35 && windChillTemperature >= -60  )
+                        {
+                            Console.WriteLine("Risk för frostskada! Stanna hemma och drick varm choklad istället. :) ");
+                            Console.WriteLine();
+                        }
+
+                        else
+                        {
+                            Console.WriteLine("Stor risk för frostskada!! Håll dig hemma och värm dig framför brasan. :)");
+                            Console.WriteLine();
+                        }
+
                         break;
 
                     // Om användaren väljer "2" avslutas programmet
