@@ -72,11 +72,12 @@
                             Console.Write("Skriv in vindhastighet i km/h: ");
 
                             // Om användaren skriver något som inte kan omvandlas till en double
-                            // skrivs felmeddelande ut och användaren får prova igen
-                            while (!double.TryParse(Console.ReadLine(), out windSpeed))
+                            // eller skriver in en negativ vindhastighet skrivs felmeddelande ut
+                            // och användaren får prova igen
+                            while (!double.TryParse(Console.ReadLine(), out windSpeed) || windSpeed < 0)
                             {
                                 Console.ForegroundColor = ConsoleColor.Red;
-                                Console.WriteLine("Du måste skriva siffror, försök igen!"); 
+                                Console.WriteLine("Ogiltig inmatning, försök igen!"); 
                                 Console.ResetColor();
                                 Console.Write("Skriv in vindhastighet i km/h: ");
                             }
@@ -88,11 +89,12 @@
                             Console.Write("Skriv in vindhastighet i m/s: ");
 
                             // Om användaren skriver något som inte kan omvandlas till en double
-                            // skrivs felmeddelande ut och användaren får prova igen
-                            while (!double.TryParse(Console.ReadLine(), out windSpeed))
+                            // eller skriver in en negativ vindhastighet skrivs felmeddelande ut
+                            // och användaren får prova igen
+                            while (!double.TryParse(Console.ReadLine(), out windSpeed) || windSpeed < 0)
                             {
                                 Console.ForegroundColor = ConsoleColor.Red;
-                                Console.WriteLine("Du måste skriva siffror, försök igen!");
+                                Console.WriteLine("Ogiltig inmatning, försök igen!");
                                 Console.ResetColor();
                                 Console.Write("Skriv in vindhastighet i m/s: ");
                             }
@@ -114,7 +116,7 @@
                         Console.ResetColor();
                         Console.WriteLine();
 
-                        // Klassificering av WTC-värdet
+                        // Klassificering av WCT-värdet
 
                         // Om värdet är högre än -25 grader
                         if (windChillTemperature > -25)
