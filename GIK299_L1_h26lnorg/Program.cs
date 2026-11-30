@@ -124,40 +124,43 @@
                         if (windChillTemperature > -25)
                         {
                             Console.ForegroundColor = ConsoleColor.DarkBlue;
-                            Console.WriteLine("Kallt! Ta med dig vantar. :)");
+                            Console.WriteLine("Kallt! ");
                             Console.ResetColor();
+                            Console.WriteLine("Ta med dig vantar. :)");
                             Console.WriteLine();
                         }
 
                         else if (windChillTemperature < 24 && windChillTemperature >= -35 )
                         {
                             Console.ForegroundColor = ConsoleColor.Blue;
-                            Console.WriteLine("Mycket kallt! Kom ihåg understället. :)");
+                            Console.WriteLine("Mycket kallt! ");
                             Console.ResetColor();
+                            Console.WriteLine("Kom ihåg understället. :)");
                             Console.WriteLine();
                         }
 
                         else if (windChillTemperature < -35 && windChillTemperature >= -60  )
                         {
                             Console.ForegroundColor = ConsoleColor.DarkCyan;
-                            Console.WriteLine("Risk för frostskada! Stanna hemma och drick varm choklad istället. :) ");
+                            Console.WriteLine("Risk för frostskada! ");
                             Console.ResetColor();
+                            Console.WriteLine("Stanna hemma och drick varm choklad istället. :) ");
                             Console.WriteLine();
                         }
 
                         else
                         {
                             Console.ForegroundColor = ConsoleColor.Cyan;
-                            Console.WriteLine("Stor risk för frostskada!! Håll dig hemma och värm dig framför brasan. :)");
+                            Console.WriteLine("Stor risk för frostskada!! ");
                             Console.ResetColor();
+                            Console.WriteLine("Håll dig hemma och värm dig framför brasan. :)");
                             Console.WriteLine();
                         }
-
                         break;
 
                     // Om användaren väljer "2" avslutas programmet
                     case "2":
-                        Console.ForegroundColor = ConsoleColor.Yellow;
+                        Console.ForegroundColor = ConsoleColor.DarkYellow;
                         Console.WriteLine("Tack för att du använde Wind Chill-Kalkylatorn!\nHej då!");
                         Console.ResetColor();
                         Console.WriteLine();
