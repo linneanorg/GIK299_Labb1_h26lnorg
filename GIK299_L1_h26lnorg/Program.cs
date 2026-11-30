@@ -66,7 +66,7 @@
                             windSpeedChoice = Console.ReadLine();
                         }
 
-                        // Om användaren skriver siffran 1
+                        // Om användaren skriver 1
                         if (windSpeedChoice == "1")
                         {
                             Console.Write("Skriv in vindhastighet i km/h: ");
@@ -83,7 +83,7 @@
                             }
                         }
 
-                        // Om användaren skriver siffran 2
+                        // Om användaren skriver 2
                         else if (windSpeedChoice == "2")
                         {
                             Console.Write("Skriv in vindhastighet i m/s: ");
