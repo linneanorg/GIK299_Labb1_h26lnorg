@@ -4,47 +4,7 @@
     {
         static void Main(string[] args)
         {
-            // TODO: Deklarera de variabler du behöver för beräkningen.
-            //       Se Del 1 och Tekniska krav i instruktionen.
-
-            // ----------------------------------------------------------------
-            // DEL 3 – MENY OCH LOOP
-            // TODO: Håll programmet igång med en while-loop som har en bool
-            //       som villkor.
-            // TODO: Skriv ut menyn och läs in användarens val.
-            // TODO: Hantera valet med en switch-sats. Ogiltigt val ska ge ett
-            //       felmeddelande och en ny chans.
-            // TIPS: Bygg del 1 nedan först. Lägg den sedan under rätt menyval.
-            //
-            // PUFF: Menyvalet du läser in med ReadLine() är en string, så du
-            //       kan jämföra direkt mot text i dina case. Ta bort // på raderna
-            //       nedan och bygg vidare med de delar som saknas.
-            //
-            // switch (choice)
-            // {
-            //     case "1":
-            //         // Här ska din beräkning från del 1 (och del 4) köras
-            //         break;
-            //
-            //     // Vilket case behövs för att avsluta? Vad ska hända med
-            //     // din bool då?
-            //
-            //     default:
-            //         // Vad ska användaren få veta här?
-            //         break;
-            // }
-            // ----------------------------------------------------------------
-
-            // ----------------------------------------------------------------
-            // DEL 1 – GRUNDLÄGGANDE BERÄKNING
-            // TODO: Be användaren ange temperaturen och läs in den.
-            //       Kom ihåg: ReadLine() ger en sträng som måste parsas.
-            // TODO: Fråga om vinden anges i km/h eller m/s, och läs in den.
-            // TODO: Om vinden är i m/s: räkna om till km/h (m/s · 3,6).
-            // TODO: Ogiltig inmatning ska ge ett felmeddelande och en ny chans.
-
             
-
             // Deklarerar variabler
             double temperature = 0;
             double windSpeed = 0;
@@ -77,14 +37,26 @@
                     // Om användaren väljer "1" körs programmet
                     case "1":
 
-                        // Input - hämtar värde från användaren
+                        // Input - hämtar temperatur från användaren
                         Console.Write("Skriv in temperatur i °C: ");
-                        temperature = Convert.ToDouble(Console.ReadLine());
 
+                        // Om användaren skriver något som inte kan omvandlas till en double
+                        // skrivs felmeddelande ut och användaren får prova igen
+                        while (!double.TryParse(Console.ReadLine(), out temperature))
+                        {
+                            Console.ForegroundColor = ConsoleColor.Red;
+                            Console.WriteLine("Du måste skriva siffror, försök igen!" );
+                            Console.ResetColor();
+                            Console.Write("Skriv in temperatur i °C: ");
+                        }
+
+                        // Hämtar in vindhastighet i km/h eller m/s från användaren
+                        Console.WriteLine();
                         Console.Write("Vindhastighet i km/h (1) eller m/s (2)? ");
                         windSpeedChoice = Console.ReadLine();
 
-                        // Om användaren skriver något annat än 1 och 2
+                        // Om användaren skriver något annat än 1 och 2 skrivs ett felmeddelande ut
+                        // och användaren får prova igen
                         while (windSpeedChoice != "1" && windSpeedChoice != "2")
                         {
                             Console.ForegroundColor = ConsoleColor.Red;
@@ -98,14 +70,35 @@
                         if (windSpeedChoice == "1")
                         {
                             Console.Write("Skriv in vindhastighet i km/h: ");
-                            windSpeed = Convert.ToDouble(Console.ReadLine());
+
+                            // Om användaren skriver något som inte kan omvandlas till en double
+                            // skrivs felmeddelande ut och användaren får prova igen
+                            while (!double.TryParse(Console.ReadLine(), out windSpeed))
+                            {
+                                Console.ForegroundColor = ConsoleColor.Red;
+                                Console.WriteLine("Du måste skriva siffror, försök igen!"); 
+                                Console.ResetColor();
+                                Console.Write("Skriv in vindhastighet i km/h: ");
+                            }
                         }
 
                         // Om användaren skriver siffran 2
                         else if (windSpeedChoice == "2")
                         {
                             Console.Write("Skriv in vindhastighet i m/s: ");
-                            windSpeed = Convert.ToDouble(Console.ReadLine()) * 3.6; // Räknar om m/s till km/h
+
+                            // Om användaren skriver något som inte kan omvandlas till en double
+                            // skrivs felmeddelande ut och användaren får prova igen
+                            while (!double.TryParse(Console.ReadLine(), out windSpeed))
+                            {
+                                Console.ForegroundColor = ConsoleColor.Red;
+                                Console.WriteLine("Du måste skriva siffror, försök igen!");
+                                Console.ResetColor();
+                                Console.Write("Skriv in vindhastighet i m/s: ");
+                            }
+
+                            // Räknar om m/s till km/h
+                            windSpeed = windSpeed * 3.6;
                         }
 
                         // Deklarerar en variabel och beräknar vindhastighet upphöjt till 0,16
@@ -115,59 +108,67 @@
                         windChillTemperature = 13.12 + 0.6215 * temperature - 11.37 * windSpeedPow + 0.3965 * temperature * windSpeedPow;
 
                         // Skriver ut wind chill-faktorn med en decimal
+                        Console.WriteLine();
                         Console.ForegroundColor = ConsoleColor.Green;
-                        Console.WriteLine("Wind chill-faktorn är " + windChillTemperature.ToString("F1") + " grader.");
+                        Console.WriteLine("\tWind chill-faktorn är " + windChillTemperature.ToString("F1") + " grader.");
                         Console.ResetColor();
                         Console.WriteLine();
 
                         // Klassificering av WTC-värdet
+
+                        // Om värdet är högre än -25 grader
                         if (windChillTemperature > -25)
                         {
                             Console.ForegroundColor = ConsoleColor.DarkBlue;
-                            Console.WriteLine("Kallt! ");
+                            Console.WriteLine("\tKallt! ");
                             Console.ResetColor();
-                            Console.WriteLine("Ta med dig vantar. :)");
+                            Console.WriteLine("\tTa med dig vantar. :)");
                             Console.WriteLine();
                         }
 
-                        else if (windChillTemperature < 24 && windChillTemperature >= -35 )
+                        // Om värdet är -25 grader till och med -35 grader
+                        else if (windChillTemperature <= -25 && windChillTemperature >= -35 )
                         {
                             Console.ForegroundColor = ConsoleColor.Blue;
-                            Console.WriteLine("Mycket kallt! ");
+                            Console.WriteLine("\tMycket kallt! ");
                             Console.ResetColor();
-                            Console.WriteLine("Kom ihåg understället. :)");
+                            Console.WriteLine("\tKom ihåg understället. :)");
                             Console.WriteLine();
                         }
 
+                        // Om värdet är kallare än -35 grader till och med -60 grader
                         else if (windChillTemperature < -35 && windChillTemperature >= -60  )
                         {
                             Console.ForegroundColor = ConsoleColor.DarkCyan;
-                            Console.WriteLine("Risk för frostskada! ");
+                            Console.WriteLine("\tRisk för frostskada! ");
                             Console.ResetColor();
-                            Console.WriteLine("Stanna hemma och drick varm choklad istället. :) ");
+                            Console.WriteLine("\tStanna hemma och drick varm choklad istället. :) ");
                             Console.WriteLine();
                         }
 
+                        // Om värdet är kallare än -60 grader
                         else
                         {
                             Console.ForegroundColor = ConsoleColor.Cyan;
-                            Console.WriteLine("Stor risk för frostskada!! ");
+                            Console.WriteLine("\tStor risk för frostskada!! ");
                             Console.ResetColor();
-                            Console.WriteLine("Håll dig hemma och värm dig framför brasan. :)");
+                            Console.WriteLine("\tHåll dig hemma och värm dig framför brasan. :)");
                             Console.WriteLine();
                         }
                         break;
 
-                    // Om användaren väljer "2" avslutas programmet
+                    // Om användaren väljer "2" skrivs ett avslutnigsmeddelande ut och programmet avslutas
                     case "2":
                         Console.ForegroundColor = ConsoleColor.DarkYellow;
-                        Console.WriteLine("Tack för att du använde Wind Chill-Kalkylatorn!\nHej då!");
+                        Console.WriteLine("\tTack för att du använde Wind Chill-Kalkylatorn!"); 
+                        Console.WriteLine("\tHej då! :)");
                         Console.ResetColor();
                         Console.WriteLine();
                         runProgram = false;
                         break;
 
                     // Om användaren skriver något annat så kommer ett felmeddelande upp
+                    // och användaren får prova igen
                     default:
                         Console.ForegroundColor = ConsoleColor.Red;
                         Console.WriteLine("Ogiltigt val.");
@@ -177,10 +178,8 @@
                 }
             }
 
-
             // ----------------------------------------------------------------
-
-            // DEBUG (del 2):
+            // DEBUG:
             // Breakpoint satt på raden där WCT beräknas.
             // Testvärden: temperature = -5, windSpeed = 7 m/s
             // Locals före F10: temperature = -5, windSpeed = 25.2 km/h, windChillTemperature = 0
@@ -188,16 +187,6 @@
             // Reflektion: Jag såg först att windChillTemperature var 0. Efter uträkningen såg jag svaret med 
             // 15 decimaler. Jag såg även att variabeln konverterades till en string och skrevs ut med en decimal.
             // Jag såg också att m/s redan omvandlats till km/h innan uträkningen för WCT gjordes.
-            // TODO: Beräkna WCT enligt formeln i instruktionen.
-
-            // TODO: Skriv ut WCT i en begriplig mening med en decimal.
-
-            // ----------------------------------------------------------------
-            // DEL 4 – KLASSIFICERING
-            // TODO: Skriv ut var på skalan WCT hamnar med en if-else-kedja:
-            //       Kallt / Mycket kallt / Risk för frostskada /
-            //       Stor risk för frostskada. Tänk på ordningen!
-            // ----------------------------------------------------------------
 
         }
     }

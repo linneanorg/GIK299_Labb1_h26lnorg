@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("GIK299_L1_h26lnorg")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ee492748c0f8f10b1de760542aa44922f3feb048")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9d4952d4b65eac6667d9e085d1296264d27df4c2")]
 [assembly: System.Reflection.AssemblyProductAttribute("GIK299_L1_h26lnorg")]
 [assembly: System.Reflection.AssemblyTitleAttribute("GIK299_L1_h26lnorg")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
